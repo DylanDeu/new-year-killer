@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: killer-reveillon-2027
+    runtime: docker
+    plan: starter
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: ASPNETCORE_HTTP_PORTS
+        value: "10000"
+      - key: KILLER_DB_PATH
+        value: /var/data/killer.db
+      - key: ADMIN_PIN
+        sync: false
+      - key: ADMIN_TOKEN_SECRET
+        generateValue: true
+    disk:
+      name: killer-sqlite-data
+      mountPath: /var/data
+      sizeGB: 1

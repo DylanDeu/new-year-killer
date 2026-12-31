@@ -1,0 +1,12 @@
+**/node_modules/
+**/dist/
+**/bin/
+**/obj/
+**/*.tsbuildinfo
+frontend/vite.config.js
+frontend/vite.config.d.ts
+**/*.db
+**/*.db-shm
+**/*.db-wal
+.env
+.DS_Store
